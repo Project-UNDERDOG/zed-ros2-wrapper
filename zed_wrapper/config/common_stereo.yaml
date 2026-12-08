@@ -96,7 +96,7 @@
             publish_roi_mask: false # Advertise the ROI mask image topic that is published only if a node subscribes to it
 
         depth:
-            depth_mode: 'NEURAL_LIGHT' # Matches the ZED SDK setting: 'NONE', 'NEURAL_LIGHT', 'NEURAL', 'NEURAL_PLUS', 'NEURAL_MAX' [ZED SDK >= 5.6: the most accurate, needs about 1 GB of GPU memory, for high-end GPUs such as Jetson AGX Thor or for offline SVO processing]. 'CUSTOM' (depth provided by the application) is not supported - Note: if 'NONE' all the modules that requires depth extraction are disabled by default (Obj. Detection, Mapping, ...), and Pos. Tracking unless 'pos_tracking_mode' is 'GEN_3'
+            depth_mode: 'NEURAL_PLUS' # Matches the ZED SDK setting: 'NONE', 'NEURAL_LIGHT', 'NEURAL', 'NEURAL_PLUS', 'NEURAL_MAX' [ZED SDK >= 5.6: the most accurate, needs about 1 GB of GPU memory, for high-end GPUs such as Jetson AGX Thor or for offline SVO processing]. 'CUSTOM' (depth provided by the application) is not supported - Note: if 'NONE' all the modules that requires depth extraction are disabled by default (Obj. Detection, Mapping, ...), and Pos. Tracking unless 'pos_tracking_mode' is 'GEN_3'
             depth_precision: 'FP16' # Precision of the neural depth inference: 'FP16' (default), 'INT8' - 'INT8' is faster and uses less memory, for a small accuracy cost, and is available with every NEURAL depth mode [ZED SDK >= 5.6; 'NEURAL' only with ZED SDK 5.5] on Jetson Orin, Jetson Thor, DGX Spark and RTX 30, 40 and 50 series GPUs ('NEURAL_MAX' runs in FP8 where the GPU supports it). Always safe to set: the ZED SDK falls back to 'FP16' when the depth mode or the GPU does not support 'INT8' [ZED SDK >= 5.5]
             depth_compute_device: 'AUTO' # Processor that runs the neural depth network: 'AUTO' (default, currently the GPU), 'GPU', 'DLA' (experimental, Jetson AGX Orin and Orin NX with JetPack 6), 'PVA' (experimental, Jetson with JetPack 7.2). 'DLA' and 'PVA' only run 'NEURAL_LIGHT' at their own precision ('depth_precision' is ignored) and leave the GPU to the application; when the accelerator cannot be used the depth runs on the GPU [ZED SDK >= 5.6]
             allow_depth_cuda_graph: false # Allow the ZED SDK to record the depth computation once and replay it at each grab, lowering its CPU launch cost (most useful on Jetson). Depth output is unchanged. Best-effort: it only applies to the 'NEURAL' depth mode family, and the SDK reverts to the regular computation if the recording fails [ZED SDK >= 5.5]
@@ -104,7 +104,7 @@
             openni_depth_mode: false # 'false': 32bit float [meters], 'true': 16bit unsigned int [millimeters]
             point_cloud_freq: 10.0 # [DYNAMIC] Frequency of the pointcloud publishing. This value must be <= the camera framerate. Set to 0 for no limit (= grab_frame_rate).
             point_cloud_res: 'COMPACT' # The resolution used for point cloud publishing - 'COMPACT'-Standard resolution. Optimizes processing and bandwidth, 'REDUCED'-Half resolution. Low processing and bandwidth requirements
-            depth_confidence: 95 # [DYNAMIC]
+            depth_confidence: 50 # [DYNAMIC]
             depth_texture_conf: 100 # [DYNAMIC]
             remove_saturated_areas: true # [DYNAMIC]
             publish_depth_map: true # Advertise the depth map topics that are published only if a node subscribes to them
