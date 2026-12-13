@@ -126,7 +126,7 @@
             compute_preference: 'AUTO' # How much GPU the positional tracking may use: 'AUTO' (SDK default), 'PREFER_CPU' (leave the GPU free for your own workloads), 'PREFER_GPU' (faster tracking and lower 'grab()' time, at the cost of using the GPU). 'GEN_3' runs on the CPU by default; 'GEN_1' computes depth and so uses the GPU whatever the setting [ZED SDK >= 5.5]
             imu_fusion: true # enable/disable IMU fusion. When set to false, only the optical odometry will be used.
             publish_tf: true # [overwritten by launch file options] publish `odom -> camera_link` TF
-            publish_map_tf: false # [overwritten by launch file options] publish `map -> odom` TF
+            publish_map_tf: true # [overwritten by launch file options] publish `map -> odom` TF
             map_frame: 'map'
             odometry_frame: 'zed_odom'
             area_memory: true # Enable to detect loop closure
