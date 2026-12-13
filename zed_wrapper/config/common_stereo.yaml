@@ -126,9 +126,9 @@
             compute_preference: 'AUTO' # How much GPU the positional tracking may use: 'AUTO' (SDK default), 'PREFER_CPU' (leave the GPU free for your own workloads), 'PREFER_GPU' (faster tracking and lower 'grab()' time, at the cost of using the GPU). 'GEN_3' runs on the CPU by default; 'GEN_1' computes depth and so uses the GPU whatever the setting [ZED SDK >= 5.5]
             imu_fusion: true # enable/disable IMU fusion. When set to false, only the optical odometry will be used.
             publish_tf: true # [overwritten by launch file options] publish `odom -> camera_link` TF
-            publish_map_tf: true # [overwritten by launch file options] publish `map -> odom` TF
+            publish_map_tf: false # [overwritten by launch file options] publish `map -> odom` TF
             map_frame: 'map'
-            odometry_frame: 'odom'
+            odometry_frame: 'zed_odom'
             area_memory: true # Enable to detect loop closure
             area_file_path: '' # Path to the area memory file for relocalization and loop closure in a previously explored environment. Ignored when 'area_memory' is false. With 'GEN_3' and ZED SDK >= 5.6 the file is saved in a format older ZED SDK versions cannot load: keep a copy of an older file before it is saved again
             enable_localization_only: false # If true, the camera will only localize in the loaded area memory without updating the map with new information.
@@ -143,8 +143,8 @@
             initial_base_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] # Initial position of the `camera_link` frame in the map -> [X, Y, Z, R, P, Y]
             path_pub_rate: 2.0 # [DYNAMIC] - Camera trajectory publishing frequency. Set to 0 for no limit (= grab_frame_rate).
             path_max_count: -1 # use '-1' for unlimited path size
-            two_d_mode: false # Force navigation on a plane. If true the Z value will be fixed to 'fixed_z_value', roll and pitch to zero
-            fixed_z_value: 0.0 # Value to be used for Z coordinate if `two_d_mode` is true
+            two_d_mode: true # Force navigation on a plane. If true the Z value will be fixed to 'fixed_z_value', roll and pitch to zero
+            fixed_z_value: 0.135 # Value to be used for Z coordinate if `two_d_mode` is true
             transform_time_offset: 0.0 # The value added to the timestamp of `map->odom` and `odom->camera_link` transform being generated
             reset_pose_with_svo_loop: true # Reset the camera pose the `initial_base_pose` when the SVO loop is enabled and the SVO playback reaches the end of the file.
             motion_prior: # [ZED SDK >= 5.6] Motion measured by your own source (wheel odometry, external VIO, ...) used by the 'GEN_3' positional tracking to stay accurate in fast motion, low texture or occlusions. Live camera only
@@ -156,7 +156,7 @@
                 rotation_std_per_rad: 0.02 # Rotation uncertainty per radian, used when the 'twist.covariance' of the messages is not set
             publish_odom_pose: true # Advertise the odometry and pose topics that are published only if a node subscribes to them
             publish_pose_cov: false # Advertise the pose with covariance topic that is published only if a node subscribes to it
-            publish_cam_path: false # Advertise the camera odometry and pose path topics that are published only if a node subscribes to them
+            publish_cam_path: true # Advertise the camera odometry and pose path topics that are published only if a node subscribes to them
 
         gnss_fusion:
             gnss_fusion_enabled: false # fuse 'sensor_msg/NavSatFix' message information into pose data
