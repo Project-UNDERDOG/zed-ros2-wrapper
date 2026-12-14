@@ -129,7 +129,7 @@
             publish_map_tf: true # [overwritten by launch file options] publish `map -> odom` TF
             map_frame: 'map'
             odometry_frame: 'zed_odom'
-            area_memory: true # Enable to detect loop closure
+            area_memory: false # Enable to detect loop closure
             area_file_path: '' # Path to the area memory file for relocalization and loop closure in a previously explored environment. Ignored when 'area_memory' is false. With 'GEN_3' and ZED SDK >= 5.6 the file is saved in a format older ZED SDK versions cannot load: keep a copy of an older file before it is saved again
             enable_localization_only: false # If true, the camera will only localize in the loaded area memory without updating the map with new information.
             save_area_memory_on_closing: false # Save Area memory before closing the camera if `area_file_path` is not empty. You can also use the `save_area_memory` service to save the area memory at any time.
@@ -140,10 +140,10 @@
             set_as_static: false # If 'true' the camera will be static and not move in the environment
             set_gravity_as_origin: true # If 'true' align the positional tracking world to imu gravity measurement. Keep the yaw from the user initial pose.
             floor_alignment: true # Enable to automatically calculate camera/floor offset
-            initial_base_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] # Initial position of the `camera_link` frame in the map -> [X, Y, Z, R, P, Y]
+            initial_base_pose: [0.0, 0.0, 0.135, 0.0, 0.0, 0.0] # Initial position of the `camera_link` frame in the map -> [X, Y, Z, R, P, Y]
             path_pub_rate: 2.0 # [DYNAMIC] - Camera trajectory publishing frequency. Set to 0 for no limit (= grab_frame_rate).
             path_max_count: -1 # use '-1' for unlimited path size
-            two_d_mode: true # Force navigation on a plane. If true the Z value will be fixed to 'fixed_z_value', roll and pitch to zero
+            two_d_mode: false # Force navigation on a plane. If true the Z value will be fixed to 'fixed_z_value', roll and pitch to zero
             fixed_z_value: 0.135 # Value to be used for Z coordinate if `two_d_mode` is true
             transform_time_offset: 0.0 # The value added to the timestamp of `map->odom` and `odom->camera_link` transform being generated
             reset_pose_with_svo_loop: true # Reset the camera pose the `initial_base_pose` when the SVO loop is enabled and the SVO playback reaches the end of the file.
@@ -195,7 +195,7 @@
 
         body_tracking:
             bt_enabled: true # True to enable Body Tracking
-            model: 'HUMAN_BODY_MEDIUM' # 'HUMAN_BODY_FAST', 'HUMAN_BODY_MEDIUM', 'HUMAN_BODY_ACCURATE'
+            model: 'HUMAN_BODY_ACCURATE' # 'HUMAN_BODY_FAST', 'HUMAN_BODY_MEDIUM', 'HUMAN_BODY_ACCURATE'
             body_format: 'BODY_34' # 'BODY_18','BODY_34','BODY_38' - Only 'BODY_18' and 'BODY_34' have a 'GEN_2' network. 'BODY_34' requires `enable_body_fitting` to be true: the ZED SDK forces it on otherwise
             model_gen: 'GEN_2' # Body tracking network generation: 'GEN_2' (default, bottom-up, more robust in crowded scenes and to unusual poses, up to 18% faster and 14% more accurate) or 'GEN_1' (network used up to ZED SDK 5.4). Only 'BODY_18' and 'BODY_34' have a 'GEN_2' network: with 'BODY_38' the ZED SDK falls back to 'GEN_1'. Overridden by the 'ZED_SDK_BODY_TRACKING_MODEL_GENERATION' env variable when set [ZED SDK >= 5.5]
             allow_reduced_precision_inference: false # Allow inference to run at a lower precision to improve runtime and memory usage
